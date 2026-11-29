@@ -211,9 +211,13 @@ def load_clinical_artifacts():
         model = raw_artifact
         threshold = default_threshold
 
-    feature_columns = joblib.load(os.path.join("artifacts", "feature_columns.pkl"))
-    num_cols = joblib.load(os.path.join("artifacts", "num_cols.pkl"))
-    scaler = joblib.load(os.path.join("artifacts", "scaler.pkl"))
+def load_pkl(filename):
+        path_sub = os.path.join("artifacts", filename)
+        return joblib.load(path_sub if os.path.exists(path_sub) else filename)
+
+    feature_columns = load_pkl("feature_columns.pkl")
+    num_cols = load_pkl("num_cols.pkl")
+    scaler = load_pkl("scaler.pkl")
 
     return model, threshold, feature_columns, num_cols, scaler, loaded_model_path
 
